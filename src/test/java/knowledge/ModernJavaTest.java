@@ -51,4 +51,11 @@ public class ModernJavaTest {
         seen.add(ScopedValueDemo.currentUser());
         assertEquals(List.of("bob", "ann", "nobody"), seen);
     }
+
+    @Test
+    public void recentItemsMoveToTheFrontWhenOpenedAgain() {
+        SequencedCollectionDemo.RecentItems recent = new SequencedCollectionDemo.RecentItems(2);
+        List.of("a", "b", "a", "c").forEach(recent::open);
+        assertEquals(List.of("c", "a"), recent.newestFirst());
+    }
 }
