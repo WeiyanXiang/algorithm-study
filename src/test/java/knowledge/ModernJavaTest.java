@@ -58,4 +58,13 @@ public class ModernJavaTest {
         List.of("a", "b", "a", "c").forEach(recent::open);
         assertEquals(List.of("c", "a"), recent.newestFirst());
     }
+
+    @Test
+    public void unnamedPatternsIgnoreWhatIsNotNeeded() {
+        assertEquals("hello", UnnamedVariableDemo.preview(new UnnamedVariableDemo.Text("ann", "hello")));
+        assertEquals("[media]", UnnamedVariableDemo.preview(new UnnamedVariableDemo.Image("bob", "/i/1")));
+        assertEquals("[media]", UnnamedVariableDemo.preview(new UnnamedVariableDemo.Video("bob", "/v/1", 30)));
+        assertEquals(0, UnnamedVariableDemo.parseOrZero("abc"));
+        assertEquals(7, UnnamedVariableDemo.parseOrZero("7"));
+    }
 }
